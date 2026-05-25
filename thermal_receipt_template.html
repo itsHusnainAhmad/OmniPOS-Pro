@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Receipt - {{ shop_name }}</title> 
+    <style>
+        @page {
+            size: 80mm; 
+            margin: 3mm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, 'Helvetica', sans-serif;
+        }
+        body {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #000;
+            width: 74mm;
+            margin: 0 auto;
+        }
+        .receipt-container { width: 100%; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .divider {
+            border-top: 1px dashed #000;
+            margin: 10px 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .company-name {
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 8px 0;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+        }
+        .ntn-info {
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        .invoice-info {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .receipt-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .section { margin: 12px 0; }
+        .section-header {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+        }
+        .info-table { width: 100%; }
+        .info-row { display: table; width: 100%; margin-bottom: 3px; }
+        .info-label { display: table-cell; font-weight: bold; width: 35%; font-size: 10px; }
+        .info-value { display: table-cell; width: 65%; font-size: 10px; }
+        
+        /* --- Items Section --- */
+        .items-header {
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0 10px 0;
+            font-size: 13px;
+            text-transform: uppercase;
+            padding: 5px;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+        }
+        .item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #333;
+        }
+        .item:last-child { border-bottom: none; padding-bottom: 0; }
+        
+        .item-line1 {
+            display: table;
+            width: 100%;
+            margin-bottom: 2px;
+        }
+        .item-name { 
+            display: table-cell;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        .item-total { 
+            display: table-cell;
+            text-align: right; 
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .item-specs { font-size: 9px; color: #333; margin-bottom: 5px; }
+
+        .item-breakdown-table {
+            width: 100%;
+            font-size: 10px;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px dotted #888;
+            color: #333;
+        }
+        .item-breakdown-table td { padding: 1px 0; }
+        .item-breakdown-table td.value { text-align: right; color: #000; }
+
+        .summary-section {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid #000;
+        }
+        .summary-table { width: 100%; }
+        .summary-row { display: table; width: 100%; padding: 2px 0; }
+        .summary-label { display: table-cell; font-size: 11px; width: 55%; font-weight: bold; }
+        .summary-amount { display: table-cell; text-align: right; font-size: 11px; width: 45%; }
+        .total-row {
+            margin-top: 8px;
+            padding: 8px 0;
+            border-top: 2px double #000;
+            border-bottom: 2px double #000;
+        }
+        .total-row .summary-label,
+        .total-row .summary-amount { font-weight: bold; font-size: 15px; }
+        .balance-row .summary-label,
+        .balance-row .summary-amount { padding-top: 5px; font-weight: bold; font-size: 12px; }
+        
+        .footer-message {
+            text-align: center;
+            margin: 20px 0 15px 0;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .policy-section { margin-top: 15px; font-size: 10px; line-height: 1.4; }
+        .policy-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .policy-point { margin-bottom: 6px; }
+        .contact-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px 0;
+            border-top: 1px dashed #000;
+        }
+        .contact-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .contact-details { font-size: 10px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        
+        <div class="header">
+            <div style="margin-bottom: 10px;">
+                <img src="assets/logo.webp" alt="Logo" style="width: 50mm; height: auto; max-height: 25mm;">
+            </div>
+            <div class="company-name">{{ shop_name }}</div> 
+            <div class="ntn-info">NTN: {{ shop_ntn }}</div>
+        </div>
+        
+        <div class="invoice-info">
+            <div class="receipt-title">{{ receipt_title }}</div> 
+            <div>Invoice No: <span class="bold">{{ invoice_number }}</span></div> 
+            <div>{{ date }} - {{ time }}</div>
+        </div>
+        
+        <div class="divider"></div>
+
+        <div class="section">
+            <div class="section-header">Customer Information</div> 
+            <div class="info-table">
+                <div class="info-row"><div class="info-label">Customer Name:</div><div class="info-value">{{ client_name }}</div></div>
+                <div class="info-row"><div class="info-label">Customer Phone:</div><div class="info-value">{{ client_phone }}</div></div>
+                <div class="info-row"><div class="info-label">Served by:</div><div class="info-value">{{ cashier_name }}</div></div>
+                <div class="info-row"><div class="info-label">Payment Method:</div><div class="info-value">{{ payment_method }}</div></div>
+            </div>
+        </div>
+        
+        <div class="items-header">Service Details</div> 
+        
+        <div class="items-section">
+            {% for item in items %}
+            <div class="item">
+                <div class="item-line1">
+                    <div class="item-name">{{ item.name }}</div>
+                    <div class="item-total">Rs. {{ item.total_price }}</div>
+                </div>
+                <div class="item-specs">Code: {{ item.sku }}</div> 
+
+                <table class="item-breakdown-table">
+                    <tr>
+                        <td>Sessions / Units:</td> 
+                        <td class="value">{{ item.quantity_display }}</td>
+                    </tr>
+                    <tr>
+                        <td>Price:</td> 
+                        <td class="value">Rs. {{ item.price_per_item }}</td>
+                    </tr>
+                    <tr>
+                        <td>Discount:</td>
+                        <td class="value">{{ item.discount_str }}</td>
+                    </tr>
+                    <tr>
+                        <td>PRA Tax:</td>
+                        <td class="value">{{ item.pra_tax_str }}</td>
+                    </tr>
+                    <tr>
+                        <td>Sales Tax:</td>
+                        <td class="value">{{ item.sales_tax_str }}</td>
+                    </tr>
+                    </table>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="summary-section">
+            <div class="summary-table">
+                <div class="summary-row">
+                    <div class="summary-label">Subtotal:</div>
+                    <div class="summary-amount">Rs. {{ subtotal }}</div>
+                </div>
+
+                {% if total_discount|float > 0 %}
+                <div class="summary-row">
+                    <div class="summary-label">Total Discount ({{ total_discount_percent }}%):</div>
+                    <div class="summary-amount">- Rs. {{ total_discount }}</div>
+                </div>
+                {% endif %}
+
+                {% if total_pra_tax|float > 0 %}
+                <div class="summary-row">
+                    <div class="summary-label">Total PRA Tax ({{ total_pra_tax_percent }}%):</div>
+                    <div class="summary-amount">+ Rs. {{ total_pra_tax }}</div>
+                </div>
+                {% endif %}
+                
+                {% if total_sales_tax|float > 0 %}
+                <div class="summary-row">
+                    <div class="summary-label">Total Sales Tax ({{ total_sales_tax_percent }}%):</div>
+                    <div class="summary-amount">+ Rs. {{ total_sales_tax }}</div>
+                </div>
+                {% endif %}
+                <div class="summary-row total-row">
+                    <div class="summary-label">GRAND TOTAL:</div>
+                    <div class="summary-amount">Rs. {{ grand_total }}</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Amount Paid:</div>
+                    <div class="summary-amount">Rs. {{ amount_paid }}</div>
+                </div>
+                <div class="summary-row balance-row">
+                    <div class="summary-label">Balance Due:</div>
+                    <div class="summary-amount">Rs. {{ balance_due }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="barcode-section center" style="margin-top: 20px;">
+            <div class="barcode-box" style="width:60px; height:60px; margin: 0 auto 15px auto;">
+                <img src="assets/logo.webp" alt="Logo" style="width:100%; height:100%;">
+            </div>
+        </div>
+        
+        <div class="footer-message">
+            {{ thank_you_message }}
+        </div>
+
+        <div class="divider"></div>
+        
+        <div class="policy-section">
+            <div class="policy-title">{{ policy_title }}</div>
+            <div class="policy-point">{{ policy_line_1 }}</div>
+            <div class="policy-point">{{ policy_line_2 }}</div>
+        </div>
+        
+        <div class="contact-section">
+             <div class="contact-title">Contact Us</div>
+             <div class="contact-details">
+                   <div><strong>WhatsApp:</strong> {{ shop_whatsapp }}</div>
+                   <div>{{ shop_web_email }}</div>
+             </div>
+             <div style="margin-top: 15px; font-size: 8px; color: #666; font-style: italic;">
+                Software Developed by Husnain Ahmad © 2026
+             </div>
+        </div>
+        
+    </div>
+</body>
+</html>
